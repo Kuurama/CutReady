@@ -1,0 +1,50 @@
+<vertical preferred-width="96" child-expand-height="false" pad-top="10" spacing="2">
+    <text text="Gameplay" font-size="4" font-color="#81D6FF" />
+    <macro.as-host host="config">
+        <toggle-setting text="" value="FirstCutWarmup" apply-on-change="true" raycast-target="false">
+            <horizontal ignore-layout="true" anchor-max-x="0" pivot-x="0" anchor-pos-x="-1" pad-left="1"
+                        horizontal-fit="PreferredSize" vertical-fit="Unconstrained" spacing="1.5"
+                        child-expand-height="false" child-alignment="MiddleLeft"
+                        hover-hint="Prepares code in the menu to&#10;reduce stutter on your first cut.&#10;Turn it off and restart to skip it.">
+                <text text="First-cut warmup" font-size="4" italics="true" align="MidlineLeft" raycast-target="false" />
+                <image src="#InfoIcon" preferred-width="3.6" preferred-height="3.6" preserve-aspect="true"
+                       image-color="#81D6FF" raycast-target="false" />
+            </horizontal>
+        </toggle-setting>
+        <toggle-setting text="" value="AdaptivePools" apply-on-change="true" raycast-target="false">
+            <horizontal ignore-layout="true" anchor-max-x="0" pivot-x="0" anchor-pos-x="-1" pad-left="1"
+                        horizontal-fit="PreferredSize" vertical-fit="Unconstrained" spacing="1.5"
+                        child-expand-height="false" child-alignment="MiddleLeft"
+                        hover-hint="Prepares notes, bombs and walls&#10;before solo play. Dense maps may&#10;load a bit slower but stutter less.">
+                <text text="Adaptive object pools" font-size="4" italics="true" align="MidlineLeft" raycast-target="false" />
+                <image src="#InfoIcon" preferred-width="3.6" preferred-height="3.6" preserve-aspect="true"
+                       image-color="#81D6FF" raycast-target="false" />
+            </horizontal>
+        </toggle-setting>
+    </macro.as-host>
+
+    <text text="Song selection" font-size="4" font-color="#81D6FF" />
+    <macro.as-host host="config">
+        <toggle-setting text="" value="GcAtRest" apply-on-change="true" raycast-target="false">
+            <horizontal ignore-layout="true" anchor-max-x="0" pivot-x="0" anchor-pos-x="-1" pad-left="1"
+                        horizontal-fit="PreferredSize" vertical-fit="Unconstrained" spacing="1.5"
+                        child-expand-height="false" child-alignment="MiddleLeft"
+                        hover-hint="To reduce stutter while browsing,&#10;memory cleanup can wait until&#10;you pause for 0.6 seconds.">
+                <text text="GC at rest" font-size="4" italics="true" align="MidlineLeft" raycast-target="false" />
+                <image src="#InfoIcon" preferred-width="3.6" preferred-height="3.6" preserve-aspect="true"
+                       image-color="#81D6FF" raycast-target="false" />
+            </horizontal>
+        </toggle-setting>
+    </macro.as-host>
+    <list-setting id="growth" text="" value="allowance" choices="choices" formatter="format-allowance"
+                  apply-on-change="true" raycast-target="false">
+        <horizontal ignore-layout="true" anchor-max-x="0" pivot-x="0" anchor-pos-x="-1" pad-left="1"
+                    horizontal-fit="PreferredSize" vertical-fit="Unconstrained" spacing="1.5"
+                    child-expand-height="false" child-alignment="MiddleLeft"
+                    hover-hint="GC at rest can delay cleanup until&#10;memory grows by this amount.&#10;Auto adapts to available RAM.">
+            <text text="GC growth allowance" font-size="4" italics="true" align="MidlineLeft" raycast-target="false" />
+            <image src="#InfoIcon" preferred-width="3.6" preferred-height="3.6" preserve-aspect="true"
+                   image-color="#81D6FF" raycast-target="false" />
+        </horizontal>
+    </list-setting>
+</vertical>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add CutReady to Encore</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.55 system-ui, sans-serif; color: #e8f4ff; background: #0a111c; }
+    body { display: grid; place-items: center; min-height: 100svh; margin: 0; }
+    main { width: min(30rem, 86vw); padding: 3rem 0; }
+    small { color: #87dcff; font-weight: 650; letter-spacing: .1em; }
+    h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1; letter-spacing: -.05em; margin: .3em 0; }
+    p { color: #b6c8da; }
+    a { color: #87dcff; }
+    #open { display: inline-block; padding: .8em 1.4em; margin: .5em 0 1.5em; border-radius: .6rem;
+            background: #87dcff; color: #081628; font-weight: 700; text-decoration: none; }
+    #open:hover { background: #c5eeff; }
+    code { display: block; padding: 1em; border-radius: .5rem; border: 1px solid #35495e;
+           overflow-wrap: anywhere; user-select: all; background: #111f2e; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>BEAT SABER · PC</small>
+    <h1>CutReady</h1>
+    <p>Review the source in Encore, choose <strong>Add repository</strong>, then select CutReady in <strong>Mods</strong>.</p>
+    <a id="open" href="encore://add-source?url=https%3A%2F%2Fraw.githubusercontent.com%2FKuurama%2FCutReady%2Fmain%2Fencore%2Findex.json">Add to Encore</a>
+    <p>If Encore didn’t open, paste this URL into <strong>Settings → Mods</strong>.</p>
+    <code>https://raw.githubusercontent.com/Kuurama/CutReady/main/encore/index.json</code>
+    <p><a href="https://github.com/Kuurama/CutReady">View source on GitHub</a></p>
+  </main>
+  <script>
+    if (location.protocol === 'https:') location.href = document.getElementById('open').href;
+  </script>
+</body>
+</html>

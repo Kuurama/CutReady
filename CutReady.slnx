@@ -1,0 +1,4 @@
+<Solution>
+    <Project Path="CutReady.csproj" />
+    <Project Path="tests/CutReady.Tests.csproj" />
+</Solution>

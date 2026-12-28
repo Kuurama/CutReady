@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>14</LangVersion>
+        <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <PluginId>CutReady</PluginId>
+        <PluginName>CutReady</PluginName>
+        <PluginHint>CutReady.Plugin</PluginHint>
+        <Version>1.0.0</Version>
+        <Authors>Kuurama</Authors>
+        <GameVersion Condition="'$(GameVersion)' == ''">1.47.0</GameVersion>
+        <SiraUtilRange>^3.5.2</SiraUtilRange>
+        <Description>Prepares first-cut code and object pools for solo play, with optional garbage collection deferral during song selection.</Description>
+        <BSMTProjectType>BSIPA</BSMTProjectType>
+        <GenerateManifest>true</GenerateManifest>
+        <CopyPDB>false</CopyPDB>
+        <DisableCopyToGame>true</DisableCopyToGame>
+        <DisableZipRelease Condition="'$(Configuration)' != 'Release'">true</DisableZipRelease>
+    </PropertyGroup>
+
+    <!-- The 3.3 and 3.5 Affinity attribute constructors have different signatures.
+         Keep the older build's references and release archive separate. -->
+    <PropertyGroup Condition="'$(GameVersion)' == '1.44.1'">
+        <SiraUtilRange>&gt;=3.3.1 &lt;3.4.0</SiraUtilRange>
+        <OutputPath>bin/$(Configuration)/bs$(GameVersion)/</OutputPath>
+        <IntermediateOutputPath>obj/$(Configuration)/bs$(GameVersion)/</IntermediateOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="src/**/*.cs" />
+        <None Remove="tests/**;src/**/*.bsml" />
+        <None Include="encore/prepare.cs" />
+        <EmbeddedResource Include="src/Features/Settings/Settings.bsml" LogicalName="CutReady.Features.Settings.Settings.bsml" />
+        <None Include="CutReady.csproj.user" Condition="Exists('CutReady.csproj.user')" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BeatSaberModdingTools.Tasks" Version="2.0.0-beta7" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Main;DataModels" Publicize="true"
+                   HintPath="$(BeatSaberDir)/Beat Saber_Data/Managed/%(Identity).dll" />
+        <Reference Include="IPA.Loader;Zenject;Zenject-usage;BeatmapCore;GameplayCore;Core;HMLib;HMUI;BeatSaber.ViewSystem"
+                   HintPath="$(BeatSaberDir)/Beat Saber_Data/Managed/%(Identity).dll" />
+        <Reference Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.UI;UnityEngine.UIModule"
+                   HintPath="$(BeatSaberDir)/Beat Saber_Data/Managed/%(Identity).dll" />
+        <Reference Include="BeatSaber.GameSettings;BGLib.AppFlow"
+                   HintPath="$(BeatSaberDir)/Beat Saber_Data/Managed/%(Identity).dll" />
+        <Reference Include="BeatSaber.Audio.Common" Condition="'$(GameVersion)' == '1.47.0'"
+                   HintPath="$(BeatSaberDir)/Beat Saber_Data/Managed/%(Identity).dll" />
+        <Reference Include="BSML;SiraUtil" HintPath="$(BeatSaberDir)/Plugins/%(Identity).dll" />
+        <Reference Update="@(Reference->HasMetadata('HintPath'))" ExternallyResolved="true" Private="false" />
+    </ItemGroup>
+
+    <!-- These are BSIPA plugin IDs. Only create them when BSMT writes the manifest. -->
+    <Target Name="SetManifestDependencies" BeforeTargets="BSMT_GenerateManifest">
+        <ItemGroup>
+            <DependsOn Include="BSIPA" Version="^4.3.8" />
+            <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.14.0" />
+            <DependsOn Include="SiraUtil" Version="$(SiraUtilRange)" />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+        <Error Condition="'$(GameVersion)' != '1.47.0' and '$(GameVersion)' != '1.44.1'"
+               Text="CutReady supports Beat Saber 1.47.0 and 1.44.1." />
+        <Error Condition="!Exists('$(BeatSaberDir)/Beat Saber_Data/Managed/Main.dll') or !Exists('$(BeatSaberDir)/Plugins/SiraUtil.dll') or !Exists('$(BeatSaberDir)/Plugins/BSML.dll')"
+               Text="Set BeatSaberDir to a Beat Saber $(GameVersion) installation with BSIPA, BSML and SiraUtil installed." />
+        <ReadLinesFromFile File="$(BeatSaberDir)/BeatSaberVersion.txt" Condition="Exists('$(BeatSaberDir)/BeatSaberVersion.txt')">
+            <Output TaskParameter="Lines" PropertyName="InstalledBuild" />
+        </ReadLinesFromFile>
+        <Error Condition="'$(InstalledBuild)' != '' and '$(InstalledBuild)' != '$(GameVersion)' and !$(InstalledBuild.StartsWith('$(GameVersion)_'))"
+               Text="BeatSaberDir points to build $(InstalledBuild), but this package targets $(GameVersion)." />
+    </Target>
+</Project>
