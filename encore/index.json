@@ -17,6 +17,64 @@
       "issuesUrl": "https://github.com/Kuurama/CutReady/issues",
       "versions": [
         {
+          "version": "1.1.0",
+          "gameVersions": [
+            "1.47.0"
+          ],
+          "platforms": [
+            "universalpc"
+          ],
+          "downloadUrl": "https://github.com/Kuurama/CutReady/releases/download/v1.1.0/CutReady-1.1.0-bs1.47.0.zip",
+          "fileSizeBytes": 20985,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "6167543362739f1c9fbc4fa6dd7c3f4e540057c289ee449980c311b380e5f6b3"
+          },
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96",
+            "beatmods:130"
+          ],
+          "files": [
+            {
+              "path": "Plugins/CutReady.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "0ccb510a64b3e68b95fc2baa082bdd85454f45280ceecd27e38e4e268012d1ae"
+              }
+            }
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "platforms": [
+            "universalpc"
+          ],
+          "downloadUrl": "https://github.com/Kuurama/CutReady/releases/download/v1.1.0/CutReady-1.1.0-bs1.44.1.zip",
+          "fileSizeBytes": 20996,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "84c3b09fef179da8dd149ef40b446b034a5d52d6e68d5bb349d4df58ba77d486"
+          },
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96",
+            "beatmods:130"
+          ],
+          "files": [
+            {
+              "path": "Plugins/CutReady.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "3007e0a605b347c3edc852c49f19adb700a15ad248c80701a8e496fcffe108d7"
+              }
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "gameVersions": [
             "1.47.0"

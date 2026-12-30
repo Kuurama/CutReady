@@ -39,8 +39,8 @@ and the matching SiraUtil version. Leaderboard mods are optional.
 
 | Beat Saber | SiraUtil | Release ZIP |
 | --- | --- | --- |
-| 1.47.0 | 3.5.2 or later in 3.x | [CutReady-1.0.0-bs1.47.0.zip](https://github.com/Kuurama/CutReady/releases/download/v1.0.0/CutReady-1.0.0-bs1.47.0.zip) |
-| 1.44.1 | 3.3.1 or later in 3.3.x | [CutReady-1.0.0-bs1.44.1.zip](https://github.com/Kuurama/CutReady/releases/download/v1.0.0/CutReady-1.0.0-bs1.44.1.zip) |
+| 1.47.0 | 3.5.2 or later in 3.x | [CutReady-1.1.0-bs1.47.0.zip](https://github.com/Kuurama/CutReady/releases/download/v1.1.0/CutReady-1.1.0-bs1.47.0.zip) |
+| 1.44.1 | 3.3.1 or later in 3.3.x | [CutReady-1.1.0-bs1.44.1.zip](https://github.com/Kuurama/CutReady/releases/download/v1.1.0/CutReady-1.1.0-bs1.44.1.zip) |
 
 Close the game and extract the ZIP into the game folder. To uninstall, remove `Plugins/CutReady.dll`.
 

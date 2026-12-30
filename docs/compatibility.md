@@ -1,13 +1,13 @@
 # Builds and compatibility
 
-CutReady 1.0.0 has separate builds for Beat Saber 1.47.0 and 1.44.1 because the SiraUtil Affinity
+CutReady 1.1.0 has separate builds for Beat Saber 1.47.0 and 1.44.1 because the SiraUtil Affinity
 patch attributes use different constructors. Use the [matching build](../README.md#install).
 
-## Desktop checks
+The [v1.1.0 release](https://github.com/Kuurama/CutReady/releases/tag/v1.1.0) includes one ZIP per
+game version. Each ZIP contains only `Plugins/CutReady.dll`. The [Encore index](../encore/index.json)
+lists the SHA-256 hashes of each archive and its DLL.
 
-The [v1.0.0 release](https://github.com/Kuurama/CutReady/releases/tag/v1.0.0) includes one ZIP per
-game version. Each ZIP contains only `Plugins/CutReady.dll`. The downloaded archives and DLLs matched
-the SHA-256 hashes in the [Encore index](../encore/index.json).
+## Desktop settings checks in v1.0.0
 
 Both builds passed the settings checks on desktop Proton with VR off. The test changed and restored
 all four settings, closed the screen and opened it again. Help appeared over each label, its icon and

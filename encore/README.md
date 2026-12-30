@@ -16,7 +16,7 @@ BeatMods.
 Run from the repository root with the .NET 10 SDK or newer. Configure both install paths as
 described in the [build instructions](../docs/compatibility.md#build-and-test).
 
-The example below uses the v1.0.0 release. To stage a new release, first update `Version` in
+The example below uses the v1.1.0 release. To stage a new release, first update `Version` in
 `CutReady.csproj` and use the same version in the test path. Reusing an existing release URL
 replaces that entry's checksums in the local index.
 
@@ -24,7 +24,7 @@ replaces that entry's checksums in the local index.
 dotnet build CutReady.csproj -c Release
 dotnet build CutReady.csproj -c Release -p:GameVersion=1.44.1
 dotnet run --file encore/prepare.cs
-dotnet run --project tests -c Release -- bin/encore/v1.0.0/*.zip
+dotnet run --project tests -c Release -- bin/encore/v1.1.0/*.zip
 ```
 
 The local preparation step copies the two ZIPs into `bin/encore/v<version>/` and updates
@@ -36,7 +36,7 @@ Entries with different release URLs stay intact. The script makes no network req
 The listing and button target `Kuurama/CutReady` on GitHub. For another host, update the URLs
 in the listing, README and [button page](../docs/encore/index.html) before preparing packages.
 
-1. Publish the exact staged ZIPs as assets of release `v1.0.0`. Repacking can change the archive hash.
+1. Publish the exact staged ZIPs as assets of release `v1.1.0`. Repacking can change the archive hash.
 2. Publish `encore/index.json` on the `main` branch after the assets are available.
 3. Enable [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
    from `main` and `/docs`. The README badge opens the HTTPS page, which hands the source URL
