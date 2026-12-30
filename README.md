@@ -2,21 +2,36 @@
 
 [![Add to Encore](https://img.shields.io/badge/Add_to-Encore-6746c3?style=for-the-badge)](https://kuurama.github.io/CutReady/encore/) · [Encore setup](encore/README.md)
 
-CutReady is a Beat Saber PC mod that **prepares the game for your first cut while you’re still in the menu**.
+CutReady helps keep **song selection and scrolling smooth** and **reduces first-cut stutter**
+in Beat Saber on PC.
 
-Beat Saber can stutter on that first hit as it compiles code for scoring, sound and particle effects.
-CutReady starts that work in small batches while you pick a song, leaving less to do when your saber connects.
+When you select a song, **GC at rest** can delay Unity’s garbage collection while you keep scrolling
+or switching songs. That makes a long pause less likely while you browse.
 
-As a solo map loads, CutReady estimates how many notes, bombs and walls can be active at once.
-It prepares extra objects ahead of time so the game can reuse them during dense sections.
+In a [desktop test with 75 song selections in 15 seconds](docs/benchmarks.md#song-selection),
+the longest browsing frames measured **109–113 ms** with GC at rest off and **about 34 ms** with it on.
 
-It also helps keep song browsing smooth by letting garbage collection wait until you pause between selections.
+While you choose a song, **first-cut warmup** prepares scoring, sound and effects code in small
+batches. As a solo map loads, **adaptive pools** prepare extra notes, bombs and walls for the game
+to reuse in dense sections.
 
-[Benchmarks](docs/benchmarks.md) · [Compatibility checks](docs/compatibility.md#desktop-checks) · [Build and test](docs/compatibility.md#build-and-test)
+## Steam Frame
+
+For standalone play through Encore, install the **PC build that matches your game version**.
+Start with the three default switches on and the memory allowance set to **Auto**.
+
+On a Steam Frame running Beat Saber 1.47.0, warmup cut the median peak frame time around the
+first hit from **89.6 ms to 33.2 ms**. With adaptive pools on, the game prepared 30 extra notes
+during loading and never had to grow the note pool during the 35-second replay excerpt.
+Frame times across the full excerpt changed little.
+
+[Steam Frame results](docs/steam-frame.md) · [Desktop benchmarks](docs/benchmarks.md) ·
+[Compatibility](docs/compatibility.md) · [Build and test](docs/compatibility.md#build-and-test)
 
 ## Install
 
-In Encore, choose **Add repository**, then select **CutReady** under **Mods**.
+Open [Add to Encore](https://kuurama.github.io/CutReady/encore/), choose **Add repository**,
+then select **CutReady** under **Mods**.
 Encore picks the build for your game version.
 
 For a manual install, use BSIPA 4.3.8 or later in 4.x, BeatSaberMarkupLanguage 1.14 or later in 1.x
@@ -24,8 +39,8 @@ and the matching SiraUtil version. Leaderboard mods are optional.
 
 | Beat Saber | SiraUtil | Release ZIP |
 | --- | --- | --- |
-| 1.47.0 | 3.5.2 or later in 3.x | `CutReady-1.0.0-bs1.47.0.zip` |
-| 1.44.1 | 3.3.1 or later in 3.3.x | `CutReady-1.0.0-bs1.44.1.zip` |
+| 1.47.0 | 3.5.2 or later in 3.x | [CutReady-1.0.0-bs1.47.0.zip](https://github.com/Kuurama/CutReady/releases/download/v1.0.0/CutReady-1.0.0-bs1.47.0.zip) |
+| 1.44.1 | 3.3.1 or later in 3.3.x | [CutReady-1.0.0-bs1.44.1.zip](https://github.com/Kuurama/CutReady/releases/download/v1.0.0/CutReady-1.0.0-bs1.44.1.zip) |
 
 Close the game and extract the ZIP into the game folder. To uninstall, remove `Plugins/CutReady.dll`.
 
@@ -38,11 +53,12 @@ All three switches default to on. BSIPA saves changes to `UserData/CutReady.json
 | --- | --- |
 | **First-cut warmup** · `FirstCutWarmup` | Warms up code for cuts, scoring and effects in the menu. Turn it off and restart to skip warmup entirely. |
 | **Adaptive object pools** · `AdaptivePools` | Prepares extra notes, bombs and walls for solo play. Dense maps may take longer to load. |
-| **GC at rest** · `GcAtRest` | Delays garbage collection until about 0.6 seconds after you stop selecting or scrolling. A pause can still happen later. |
+| **GC at rest** · `GcAtRest` | Selecting a song delays garbage collection. Scrolling or choosing another song extends the delay until you pause for about 0.6 seconds. |
 | **GC growth allowance** · `GcGrowthMiB` | Sets how much the managed heap can grow before Unity can collect again. |
 
 Start with **Auto**. The selector shows the current allowance, or **Auto (off)** when memory is tight.
-The delay ends after 20 seconds or when memory growth reaches the allowance. CutReady checks every 50 ms.
+The delay also ends after 20 seconds or when memory growth reaches the allowance. CutReady checks every 50 ms.
+Unity decides when to collect once the delay ends, so a pause may still happen later.
 
 <details>
 <summary>How Auto chooses the allowance</summary>

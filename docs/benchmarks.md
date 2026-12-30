@@ -1,6 +1,10 @@
-# CutReady v1.0.0 benchmarks
+# CutReady desktop benchmarks
 
-Frame times cover modded Beat Saber 1.47.0 on desktop Proton with VR off. Each setting ran twice.
+For standalone VR, see the [Steam Frame results](steam-frame.md).
+
+These tests cover the [v1.0.0 release](https://github.com/Kuurama/CutReady/releases/tag/v1.0.0)
+on Beat Saber 1.47.0 under desktop Proton with VR off. Each setting ran twice.
+The desktop test switched warmup and adaptive pools together. The headset test measured them separately.
 
 ## First cut and note pools
 
@@ -61,8 +65,7 @@ The peak covers both browsing and idle. The final reading includes memory Unity 
 
 ## Test conditions
 
-The tests used [CutReady v1.0.0](https://github.com/Kuurama/CutReady/releases/tag/v1.0.0)
-with 47 custom songs on a Ryzen 5 3600X, an RTX 2070 SUPER and 32 GiB of RAM.
+The test library contained 47 custom songs. The PC had a Ryzen 5 3600X, an RTX 2070 SUPER and 32 GiB of RAM.
 The game ran under Proton Experimental in desktop batch mode at 800 × 450.
 Frame times measure elapsed time between Unity frames. The tables use nearest-rank percentiles.
 Collection counts come from `GC.CollectionCount(0)` and heap readings from `GC.GetTotalMemory(false)`.

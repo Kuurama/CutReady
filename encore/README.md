@@ -16,6 +16,10 @@ BeatMods.
 Run from the repository root with the .NET 10 SDK or newer. Configure both install paths as
 described in the [build instructions](../docs/compatibility.md#build-and-test).
 
+The example below uses the v1.0.0 release. To stage a new release, first update `Version` in
+`CutReady.csproj` and use the same version in the test path. Reusing an existing release URL
+replaces that entry's checksums in the local index.
+
 ```sh
 dotnet build CutReady.csproj -c Release
 dotnet build CutReady.csproj -c Release -p:GameVersion=1.44.1
@@ -25,7 +29,7 @@ dotnet run --project tests -c Release -- bin/encore/v1.0.0/*.zip
 
 The local preparation step copies the two ZIPs into `bin/encore/v<version>/` and updates
 `encore/index.json` with their sizes and SHA-256 hashes, including the DLL hash inside each archive.
-It preserves prior release entries. The script makes no network requests and uploads nothing.
+Entries with different release URLs stay intact. The script makes no network requests and uploads nothing.
 
 ## Hosting
 
